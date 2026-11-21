@@ -6553,3 +6553,7 @@ TL;DRも「マシンガントークで売る」→「**マシンガントーク�
 - `play/io_game_data.md`:新しい形(経過の欄あり、`play_log.py`でだけ書く)で初期状態を作成。`tools/session_day.txt`は1
 - ユーザー指示でIQを少しMPへ回した:IQ:B→C、MP:D→C(合計52→50)。推進魔法は一戦に何度か撃てる形に
 - ユーザー指示で、イオ・ハーヴィンは取りやめてリセット。`characters/pc_io_harvin.md`と`play/io_game_data.md`を削除し、索引の要約からも外した(作った中身はgitの履歴に残る)
+
+## 配布物から主人公とプレイ記録を外した(ユーザー指示)
+
+`123.zip`・`123_all.md`・`123_city.md`・`123.json`に、`characters/pc_*.md`(ロイドなど主人公)と`play/`(プレイ記録・4周目の保管)を入れないようにした(`tools/build.sh`のzip除外、`make_all.py`・`make_city.py`・`make_json.py`の収集で除外)。リポジトリには残る。他のファイル中の言及(`rules/14`の例など)はそのまま。

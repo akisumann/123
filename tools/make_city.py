@@ -64,8 +64,8 @@ def collect_body_files():
                 continue
             rel = os.path.relpath(os.path.join(dp, n), ROOT).replace(os.sep, "/")
             d = os.path.dirname(rel).replace(os.sep, "/")
-            if rel in EXCLUDE or d in SKIP_DIRS or d.startswith(SKIP_PREFIXES):
-                continue
+            if rel in EXCLUDE or d in SKIP_DIRS or d.startswith(SKIP_PREFIXES) or rel.startswith(("play/", "characters/pc_")):
+                continue  # 主人公とプレイ記録は配布物に入れない
             files.setdefault(d, []).append(rel)
     return files
 

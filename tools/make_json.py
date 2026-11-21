@@ -31,7 +31,10 @@ def md_files() -> list[str]:
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
         for fn in files:
             if fn.endswith(".md") and fn not in SKIP_FILES:
-                out.append(os.path.relpath(os.path.join(base, fn), ROOT))
+                rel = os.path.relpath(os.path.join(base, fn), ROOT).replace(os.sep, "/")
+                if rel.startswith(("play/", "characters/pc_")):
+                    continue  # 主人公とプレイ記録は配布物に入れない
+                out.append(rel)
     return sorted(out)
 
 
