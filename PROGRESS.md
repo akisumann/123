@@ -6557,3 +6557,9 @@ TL;DRも「マシンガントークで売る」→「**マシンガントーク�
 ## 配布物から主人公とプレイ記録を外した(ユーザー指示)
 
 `123.zip`・`123_all.md`・`123_city.md`・`123.json`に、`characters/pc_*.md`(ロイドなど主人公)と`play/`(プレイ記録・4周目の保管)を入れないようにした(`tools/build.sh`のzip除外、`make_all.py`・`make_city.py`・`make_json.py`の収集で除外)。リポジトリには残る。他のファイル中の言及(`rules/14`の例など)はそのまま。
+
+## 主人公ロイド・ヴァーンのデータを削除(ユーザー指示)
+
+- `characters/pc_lloyd_vahn.md`(設定)、`play/lloyd_game_data.md`(5周目の記録)、`play/archive/lloyd_run4.md`(4周目の保管)を削除し、`tools/summaries.tsv`の要約からも外した(中身はgitの履歴に残る)
+- `tools/play_log.py`の既定ファイルをロイド固定から「play/直下に記録が一枚だけならそれ、なければ`--file`必須」に変更
+- `CLAUDE.md`・`rules/14`・`tools/README.md`・`tools/scene_context.py`の例を`play/〈主人公〉_game_data.md`などの汎用表記に置き換えた
