@@ -20,7 +20,7 @@ GM進行の各場面の前にこれを実行し、出力を読んでから描写
     python3 tools/scene_context.py --edit ララ            # 編集前に全文を読む
     python3 tools/scene_context.py --chars 天雷,ツバキ --place 夜鴉の止まり木 --time 宵
     python3 tools/scene_context.py --chars 43,44          # ファイル番号でも指定可
-    python3 tools/scene_context.py --chars マリナ --play play/lloyd_game_data.md  # プレイ記録も
+    python3 tools/scene_context.py --chars マリナ --play play/〈主人公〉_game_data.md  # プレイ記録も
     python3 tools/scene_context.py --place 練兵場          # 場所だけでも可
 """
 from __future__ import annotations

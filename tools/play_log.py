@@ -9,7 +9,7 @@ GMが場面のたびに文字列を頼りに手で書き換えると、記録が
 欄(この順):
   ## 現在 / ## 所持金 / ## 持ち物 / ## 約束・進行中 / ## 知り合った人 / ## 経過 / ## 〈名〉の手帳
 
-使い方(--file を省くと play/lloyd_game_data.md):
+使い方(--file を省くと、play/ 直下に記録が一枚だけならそれを使う):
   python3 tools/play_log.py show
   python3 tools/play_log.py now "56日目(1年 二の月 下旬26日)・昼" "南区、茸問屋《湿り蔵》" [--home "東門の外の自分の家"]
   python3 tools/play_log.py log "茸問屋に北東の奥の件を話した" [--when "56日目・昼"]
@@ -31,7 +31,13 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_FILE = os.path.join(ROOT, "play", "lloyd_game_data.md")
+
+
+def default_file() -> str | None:
+    """play/ 直下の記録(.md)が一枚だけならそれを返す。0枚・複数枚なら None(--file が要る)。"""
+    d = os.path.join(ROOT, "play")
+    files = sorted(f for f in os.listdir(d) if f.endswith(".md")) if os.path.isdir(d) else []
+    return os.path.join(d, files[0]) if len(files) == 1 else None
 
 ORDER = ["現在", "所持金", "持ち物", "約束・進行中", "知り合った人", "経過"]  # 最後に「〜の手帳」
 EMPTY = "(なし)"
@@ -336,7 +342,7 @@ def cmd_check(doc: Doc, a) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--file", default=DEFAULT_FILE, help="プレイ記録(既定 play/lloyd_game_data.md)")
+    ap.add_argument("--file", default=None, help="プレイ記録(省くと play/ 直下の一枚)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("show", help="現在・約束・残高・経過の最後を見る")
@@ -372,6 +378,11 @@ def main() -> int:
         a.num, a.new = a.text, a.new
         if not a.new:
             raise SystemExit("promise edit 番号 新しい文")
+    if a.file is None:
+        a.file = default_file()
+        if a.file is None:
+            print("プレイ記録を --file で指定してください(play/ 直下の記録が一枚だけの時は省ける)", file=sys.stderr)
+            return 2
     doc = Doc(a.file)
     fn = {"show": cmd_show, "check": cmd_check, "now": cmd_now, "log": cmd_log, "money": cmd_money,
           "item": cmd_item, "promise": cmd_promise, "person": cmd_person, "note": cmd_note}[a.cmd]
