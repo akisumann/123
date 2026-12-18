@@ -70,7 +70,8 @@ def brief(day: int, slots: list[str]) -> dict:
         "行事": [e.split("(")[0] for e in dp.festivals_of(day)],
         "配置": placement(day, slots),
         "掲示板": [{"ランク": q["ランク"], "依頼名": q["名"], "舞台": q["舞台"],
-                    "推奨人数": q["人数"], "報酬": q["報酬"], "内容": q["内容"],
+                    "推奨人数": q["人数"], "基準額": q["報酬"],
+                    "報酬": qb.payout(q, day - q["経過"]), "内容": q["内容"],
                     "掲示日数": q["経過"] + 1} for q in board],
         "噂": rumors,
         "注記": "機械生成(tools/day_brief.py)。人物のステータス・スキル・口調は"

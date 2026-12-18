@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # - 生成物(他ファイルの複製): 123_all.md / DIGEST.md / INDEX.md
 # - 作業ログ: PROGRESS.md はファイル名を略記(basename のみ等)で記録するため、
 #   リンク整合の対象外とする(正典本体の参照だけを検査したい)。
-SKIP_FILES = {"123_all.md", "DIGEST.md", "INDEX.md", "PROGRESS.md"}
+SKIP_FILES = {"123_city.md", "123_all.md", "DIGEST.md", "INDEX.md", "PROGRESS.md"}
 
 # `...md` 形式のパス参照を拾う(バッククォート有無どちらも)。
 REF = re.compile(r'([A-Za-z0-9_./]+\.md)')
@@ -36,7 +36,7 @@ def all_md():
 
 def link_targets():
     """参照先として実在を認めるファイル。tools/配下(README等)も含める。"""
-    out = set(all_md())
+    out = set(all_md()) | {"123_all.md"}  # 配布時に生成
     tools_dir = os.path.join(ROOT, "tools")
     if os.path.isdir(tools_dir):
         out |= {f"tools/{n}" for n in os.listdir(tools_dir) if n.endswith(".md")}
@@ -52,6 +52,7 @@ def main() -> int:
             continue
         with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
             text = f.read()
+        text = text.replace("play/〈主人公〉_game_data.md", "")  # 記入例
         for m in set(REF.findall(text)):
             # 自明な非参照を除外
             if m.startswith(("http://", "https://")):

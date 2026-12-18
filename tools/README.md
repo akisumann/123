@@ -56,13 +56,16 @@ python3 tools/scene_context.py --chars マリナ --play play/〈主人公〉_gam
 ### 3. 戦闘
 
 ```bash
-python3 tools/battle_roll.py --enemy 大型魔物 \
+python3 tools/battle_roll.py --enemy 灰岩峡谷 \
   --act 天雷:超遠隔照準:DEX --act ツバキ:鎖鎌術:DEX --mob Lv30x3 --bonus 天雷:+5:高所からの狙撃
 python3 tools/battle_roll.py --who 天雷    # その人のステータス・スキル・ダイス面数
 python3 tools/battle_roll.py --enemy 灰岩峡谷 --act 〈主人公〉:〈スキル〉:DMG   # 主人公(characters/pc_*.md)も同じように振れる
 ```
 
-`スキルLv d ステータスランク`(S=d7〜F=d1)を実際に振り、出目を一つずつ出す。
+`スキルLv d ステータスランク`(S=d7〜F=d1)を実際に振り、出目を一つずつ出す。舞台名を指定すると、推奨Lv帯から外れた分だけ面数を補正する。
+階層や相手のLvが分かる場合は `--band 40-45` や `--band 42` で上書きする。
+敵戦況値を数値で渡すときは、たとえば `--enemy 64 --band 40-50` のように元の舞台も指定する。
+戦況値だけからはLv帯を推定しない。
 
 ### 3.4 巡穣祭の料理大会
 

@@ -16,6 +16,7 @@
 """
 from __future__ import annotations
 import argparse
+from pathlib import Path
 import os
 import re
 import sys
@@ -70,7 +71,7 @@ def load_quests() -> list[dict]:
     quests = []
     for source, path in QUEST_FILES:
         section = ""
-        for line in open(path, encoding="utf-8"):
+        for line in Path(path).read_text(encoding="utf-8").splitlines():
             line = line.rstrip("\n")
             if line.startswith("## "):
                 section = re.sub(r"^[①-⑳\s]+", "", line[3:]).strip()
@@ -92,7 +93,7 @@ def load_district_notices() -> dict[str, list[dict]]:
     """22の掲示例を区画ごとに読む(怪しい張り紙は「怪しい張り紙」キー)。"""
     out: dict[str, list[dict]] = {}
     section = ""
-    for line in open(DISTRICT_BOARD, encoding="utf-8"):
+    for line in Path(DISTRICT_BOARD).read_text(encoding="utf-8").splitlines():
         line = line.rstrip("\n")
         if line.startswith("### "):
             head = line[4:]
@@ -223,7 +224,7 @@ def payout(q: dict, start: int) -> str:
         return q.get("報酬", "")
     base, tail = int(m.group(1).replace(",", "")), m.group(2)
     if party_min(q.get("人数", "")) <= 1:
-        return f"総額{base:,}G(単独){tail}"
+        return f"総額{base:,}G(単独可){tail}"
     mult = dp.rng("payout", start, q["名"]).choice(MULTIPLIERS)
     total = int(base * mult)
     label = f"{mult:g}"

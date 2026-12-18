@@ -6563,3 +6563,9 @@ TL;DRも「マシンガントークで売る」→「**マシンガントーク�
 - `characters/pc_lloyd_vahn.md`(設定)、`play/lloyd_game_data.md`(5周目の記録)、`play/archive/lloyd_run4.md`(4周目の保管)を削除し、`tools/summaries.tsv`の要約からも外した(中身はgitの履歴に残る)
 - `tools/play_log.py`の既定ファイルをロイド固定から「play/直下に記録が一枚だけならそれ、なければ`--file`必須」に変更
 - `CLAUDE.md`・`rules/14`・`tools/README.md`・`tools/scene_context.py`の例を`play/〈主人公〉_game_data.md`などの汎用表記に置き換えた
+
+## GM判定・依頼票・情報屋網の整合
+
+- 黒針会の関与を知る者と一般利用者の認識を区別。店への到着と受取人の確認、宛名と本人確認を分けた。
+- 戦闘で舞台の帯の近い端から10ごとに面数を補正。数値指定には --band を併用。銀鴉・盗人姉妹を個別に参照し、表形式の技能にも対応。人物や技能の誤指定で0点のまま続けない。
+- 日報JSONの報酬を掲示と同じ総額に統一し、基準額を別記。街の結合版の二重集計を解消。

@@ -54,7 +54,8 @@ def npc_names() -> dict[str, list[str]]:
         if not fn.endswith(".md"):
             continue
         num = fn.split("_")[0]
-        head = open(os.path.join(NPC_DIR, fn), encoding="utf-8").readline().lstrip("# ").strip()
+        with open(os.path.join(NPC_DIR, fn), encoding="utf-8") as source:
+            head = source.readline().lstrip("# ").strip()
         names = [head]
         m = re.match(r"^(.+?)[(（](.+?)[)）]", head)   # 「小夜(さよ)」
         if m:
@@ -95,7 +96,8 @@ def load(rows: list[dict]) -> dict[str, list[dict]]:
     for r in rows:
         alias_to_name.setdefault(r["名前"], r["名前"])
 
-    text = open(MAP_FILE, encoding="utf-8").read()
+    with open(MAP_FILE, encoding="utf-8") as source:
+        text = source.read()
     venues: dict[str, list[dict]] = {}
 
     def add(person: str, venue: str, district: str, kind: str):

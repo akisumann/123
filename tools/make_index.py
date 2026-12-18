@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "summaries.tsv")
 
 # 索引に載せない(索引自身と、他ファイルの複製である生成物)
-SKIP = {"INDEX.md", "DIGEST.md", "123_all.md"}
+SKIP = {"INDEX.md", "DIGEST.md", "123_all.md", "123_city.md"}
 
 
 def load_summaries() -> dict:
